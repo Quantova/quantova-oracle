@@ -1,0 +1,22 @@
+{
+  "chain": "Q-Mainnet-1",
+  "asset": "QTOV",
+  "rpc": "http://127.0.0.1:8645",
+  "port": 8700,
+  "bind": "127.0.0.1",
+  "poll_ms": 2000,
+  "native_unit": 1000000,
+  "genesis_time": 1797761386,
+  "month_seconds": 2592000,
+  "price_usd": 0,
+  "allocations": {
+    "liquidity": { "qtov": 548571, "kind": "liquid" },
+    "public": { "qtov": 457143, "kind": "governance" },
+    "reserve": { "qtov": 1134857, "kind": "governance" },
+    "grants": { "qtov": 914286, "kind": "governance" },
+    "core": { "qtov": 685714, "kind": "vesting", "cliff_months": 12, "end_months": 48 },
+    "advisors": { "qtov": 137143, "kind": "vesting", "cliff_months": 6, "end_months": 24 },
+    "staking": { "qtov": 685714, "kind": "emission", "cliff_months": 0, "end_months": 48 },
+    "bonds": { "qtov": 8000, "kind": "bonded" }
+  }
+}

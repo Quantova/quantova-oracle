@@ -1,0 +1,14 @@
+{
+  "name": "quantova-oracle",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Quantova supply and value oracle serving circulating supply total supply market cap FDV and TVL from on chain data",
+  "main": "oracle.mjs",
+  "scripts": {
+    "start": "node oracle.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
