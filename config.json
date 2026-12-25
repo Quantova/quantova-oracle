@@ -6,17 +6,20 @@
   "bind": "127.0.0.1",
   "poll_ms": 2000,
   "native_unit": 1000000,
-  "genesis_time": 1797761386,
-  "month_seconds": 2592000,
+  "genesis_time": 1797781561,
   "price_usd": 0,
+  "ticker_url": "https://niotx.com/md/ticker?symbol=qtov",
+  "tickers_url": "https://niotx.com/md/tickers",
+  "price_poll_ms": 250,
+  "pairs_poll_ms": 3000,
+  "staking_pool_initial": 685714000000,
   "allocations": {
-    "liquidity": { "qtov": 548571, "kind": "liquid" },
-    "public": { "qtov": 457143, "kind": "governance" },
-    "reserve": { "qtov": 1134857, "kind": "governance" },
-    "grants": { "qtov": 914286, "kind": "governance" },
-    "core": { "qtov": 685714, "kind": "vesting", "cliff_months": 12, "end_months": 48 },
-    "advisors": { "qtov": 137143, "kind": "vesting", "cliff_months": 6, "end_months": 24 },
-    "staking": { "qtov": 685714, "kind": "emission", "cliff_months": 0, "end_months": 48 },
-    "bonds": { "qtov": 8000, "kind": "bonded" }
+    "reserve":   { "address": "Q1JEPD32WJRY85WRPT2Z50H9NPJF3GQW6WDTMJJ0J252ENDHULVRDSRM0U3U", "kind": "frozen" },
+    "grants":    { "address": "Q1AXJK6QS3HQXQF5QAVGNSFV587S5EQQ2RUFLC95EFAXJLQFAMLHKS9WGSPQ", "kind": "frozen" },
+    "core":      { "address": "Q1YGCYTCXTMGEVYAU9KVS4F5FPM2Z2UJJSSZAY03RQKTGYVRTPTK7QP0R22J", "kind": "locked" },
+    "advisors":  { "address": "Q1UG5R8EHXKFCSDCP397E0X39FYZHEXXG9H9L3CCQSK2M3YDFWFXNSU0L42F", "kind": "locked" },
+    "liquidity": { "address": "Q1KEFRDQHEHYDWKH58FM6D3KVL7TSEQSP2GTSNKEE4F523VHLX6G5S2TGVM4", "kind": "movable" },
+    "public":    { "address": "Q1MR4AQRUHUQ6XLUC90RLM8VHUEJKVK840AVZEEMR40XXFGH44X8USTH8HNS", "kind": "movable" },
+    "treasury":  { "address": "Q1P3AX3FWAUL7C5AH806LN3CT26TPN93CQMVGQ0F8NCGGEPWEZR2JQ3TLNCT", "kind": "movable" }
   }
 }

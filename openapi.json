@@ -1,0 +1,153 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Quantova oracle",
+    "version": "1.1.0",
+    "description": "Public price and supply oracle for Quantova serving total supply, circulating supply, market cap, and fully diluted value with a live QTOV price from the NioX market feed.",
+    "license": { "name": "Apache-2.0 OR MIT" }
+  },
+  "servers": [{ "url": "https://oracle.quantova.org" }],
+  "paths": {
+    "/v1/supply/total": {
+      "get": {
+        "summary": "Total QTOV supply as a plain number",
+        "responses": { "200": { "description": "Total supply in whole QTOV", "content": { "text/plain": { "schema": { "type": "number" }, "example": 4571388 } } } }
+      }
+    },
+    "/v1/supply/circulating": {
+      "get": {
+        "summary": "Circulating QTOV supply as a plain number",
+        "responses": { "200": { "description": "Circulating supply in whole QTOV", "content": { "text/plain": { "schema": { "type": "number" }, "example": 1005603 } } } }
+      }
+    },
+    "/v1/supply/max": {
+      "get": {
+        "summary": "Maximum QTOV supply as a plain number",
+        "responses": { "200": { "description": "Maximum supply in whole QTOV", "content": { "text/plain": { "schema": { "type": "number" }, "example": 4571388 } } } }
+      }
+    },
+    "/v1/supply/locked": {
+      "get": {
+        "summary": "Locked QTOV supply as a plain number",
+        "responses": { "200": { "description": "Locked supply in whole QTOV", "content": { "text/plain": { "schema": { "type": "number" }, "example": 3565785 } } } }
+      }
+    },
+    "/v1/supply/circulating.json": {
+      "get": {
+        "summary": "Circulating supply with the excluded accounts",
+        "responses": { "200": { "description": "Circulating supply detail", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/CirculatingDetail" } } } } }
+      }
+    },
+    "/v1/market/price": {
+      "get": {
+        "summary": "Live QTOV price in USD",
+        "responses": { "200": { "description": "Price with source and age", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Price" } } } } }
+      }
+    },
+    "/v1/market/cap": {
+      "get": {
+        "summary": "Market cap in USD as a plain number",
+        "responses": { "200": { "description": "Circulating supply times price", "content": { "text/plain": { "schema": { "type": "number" }, "example": 76461850.73 } } } }
+      }
+    },
+    "/v1/market/fdv": {
+      "get": {
+        "summary": "Fully diluted value in USD as a plain number",
+        "responses": { "200": { "description": "Total supply times price", "content": { "text/plain": { "schema": { "type": "number" }, "example": 347589244.37 } } } }
+      }
+    },
+    "/v1/market/pairs": {
+      "get": {
+        "summary": "QTOV markets",
+        "parameters": [{ "name": "symbol", "in": "query", "required": false, "schema": { "type": "string" }, "description": "A QTOV market symbol such as qtovusdq. When set the response is a single market." }],
+        "responses": {
+          "200": { "description": "Every QTOV market, or one when symbol is set", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Pairs" } } } },
+          "404": { "description": "Unknown market" }
+        }
+      }
+    },
+    "/v1/market/summary": {
+      "get": {
+        "summary": "The whole reading in one object",
+        "responses": { "200": { "description": "Full oracle reading", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Summary" } } } } }
+      }
+    },
+    "/": {
+      "get": {
+        "summary": "The same object as the summary",
+        "responses": { "200": { "description": "Full oracle reading", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Summary" } } } } }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Price": {
+        "type": "object",
+        "properties": {
+          "asset": { "type": "string" },
+          "price_usd": { "type": "number", "nullable": true },
+          "source": { "type": "string" },
+          "age_ms": { "type": "number", "nullable": true }
+        }
+      },
+      "Market": {
+        "type": "object",
+        "properties": {
+          "base": { "type": "string" },
+          "quote": { "type": "string" },
+          "last": { "type": "number" },
+          "open": { "type": "number" },
+          "high": { "type": "number" },
+          "low": { "type": "number" },
+          "change_24h_pct": { "type": "number" },
+          "base_volume": { "type": "number" },
+          "quote_volume": { "type": "number" },
+          "trades": { "type": "number" },
+          "at": { "type": "number" }
+        }
+      },
+      "Pairs": {
+        "type": "object",
+        "properties": {
+          "asset": { "type": "string" },
+          "count": { "type": "number" },
+          "pairs": { "type": "object", "additionalProperties": { "$ref": "#/components/schemas/Market" } }
+        }
+      },
+      "CirculatingDetail": {
+        "type": "object",
+        "properties": {
+          "asset": { "type": "string" },
+          "circulating_supply": { "type": "number" },
+          "total_supply": { "type": "number" },
+          "locked_supply": { "type": "number" },
+          "excluded": { "type": "object" },
+          "as_of": { "type": "number" },
+          "height": { "type": "number" }
+        }
+      },
+      "Summary": {
+        "type": "object",
+        "properties": {
+          "chain": { "type": "string" },
+          "asset": { "type": "string" },
+          "height": { "type": "number" },
+          "updated": { "type": "number" },
+          "price_usd": { "type": "number", "nullable": true },
+          "price_source": { "type": "string" },
+          "price_age_ms": { "type": "number", "nullable": true },
+          "total_supply": { "type": "number" },
+          "circulating_supply": { "type": "number" },
+          "locked_supply": { "type": "number" },
+          "max_supply": { "type": "number" },
+          "market_cap_usd": { "type": "number", "nullable": true },
+          "fdv_usd": { "type": "number", "nullable": true },
+          "tvl_qtov": { "type": "number" },
+          "tvl_usd": { "type": "number", "nullable": true },
+          "breakdown": { "type": "object" },
+          "pairs": { "type": "object", "additionalProperties": { "$ref": "#/components/schemas/Market" } }
+        }
+      }
+    }
+  }
+}

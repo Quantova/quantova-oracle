@@ -1,13 +1,28 @@
 {
   "name": "quantova-oracle",
-  "version": "1.0.0",
-  "private": true,
+  "version": "1.1.0",
+  "private": false,
   "type": "module",
-  "description": "Quantova supply and value oracle serving circulating supply total supply market cap FDV and TVL from on chain data",
+  "description": "Quantova supply and value oracle serving circulating supply total supply market cap FDV and TVL from on chain data with a live QTOV price feed",
   "main": "oracle.mjs",
   "scripts": {
     "start": "node oracle.mjs"
   },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Quantova/quantova-oracle.git"
+  },
+  "homepage": "https://oracle.quantova.org",
+  "keywords": [
+    "quantova",
+    "qtov",
+    "oracle",
+    "price feed",
+    "circulating supply",
+    "market cap"
+  ],
+  "license": "Apache-2.0 OR MIT",
+  "author": "Quantova Inc",
   "engines": {
     "node": ">=20"
   }
